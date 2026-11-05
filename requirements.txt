@@ -1,0 +1,7 @@
+# Phase 1 only. Modelling deps (scikit-learn, Optuna, SHAP) belong to Phase 2.
+# Python 3.13.
+
+pandas==3.0.5
+numpy==2.5.3
+openpyxl==3.1.5
+rdkit==2026.9.1
