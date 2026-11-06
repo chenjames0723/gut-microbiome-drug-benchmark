@@ -99,9 +99,9 @@ Full output from `04_data_quality.py`; headlines:
 
 Four things from Phase 1 that change how the modelling should be set up:
 
-1. **Group splits on `cid`, not on `prestwick_ID`.** 17 drugs are the same molecule
-   entered under two Prestwick IDs (1,197 rows, 1,180 unique CIDs). Grouping on the
-   Prestwick ID puts identical structures in both train and test.
+1. **Group splits on `cid`, not on `prestwick_ID`.** 16 structures are entered under
+   more than one Prestwick ID, covering 33 rows (1,197 rows, 1,180 unique CIDs).
+   Grouping on the Prestwick ID puts identical structures in both train and test.
 2. **Each drug occupies 40 rows.** A row-level random split therefore leaves every
    test drug present in training. If the goal is performance on an unseen drug, the
    split has to be grouped.
