@@ -1,0 +1,20 @@
+{
+  "data": "data/processed",
+  "out": "results/person_b_quick",
+  "split": "results/cid_split.csv",
+  "label_threshold": 0.01,
+  "trials": 1,
+  "jobs": 1,
+  "seed": 42,
+  "sklearn_version": "1.9.1",
+  "input_sha256": {
+    "drugs.pkl": "b743ce43b4aafa5f67754f427de19c1a682c576cb9d85e0d1787699628c33d95",
+    "pairs.pkl": "0b1e4abd0f9fc9afd0813db3ea59334e3171eee9ebf6c0cf40d6734f39d3c734",
+    "fp.npy": "8bcc8a0a1d397dad273919d0f968ec7e3c40e0297cd868fcce46b1273d75d21f",
+    "desc.npy": "a514cca368b1468ca5e71410d6ba3dde4b2003bdda46ffd0738a82f76dd4779e",
+    "desc_names.pkl": "417eda4525b2c0c96567973049559a0fba9aef27791f6343010b1c08848aa9d0"
+  },
+  "train_cids": 944,
+  "test_cids": 236,
+  "note": "AUPRC reported as average precision (AP); thresholds fixed at RF probability 0.5 / SVM margin 0."
+}
