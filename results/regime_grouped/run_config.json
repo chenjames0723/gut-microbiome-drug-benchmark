@@ -1,0 +1,17 @@
+{
+  "data": "data/processed",
+  "out": "results/regime_grouped",
+  "regime": "grouped",
+  "models": [
+    "logistic_regression",
+    "random_forest",
+    "extra_trees",
+    "gradient_boosting"
+  ],
+  "trials": 0,
+  "label_threshold": 0.01,
+  "seed": 42,
+  "n_pairs": 47825,
+  "base_rate": 0.11692629377940408,
+  "n_groups": 1180
+}

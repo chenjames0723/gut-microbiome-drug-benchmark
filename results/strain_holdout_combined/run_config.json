@@ -1,0 +1,22 @@
+{
+  "regime": "combined",
+  "held_out_strains": [
+    "Bacteroides caccae (NT5050)",
+    "Bacteroides vulgatus (NT5001)",
+    "Bifidobacterium longum (NT5028)",
+    "Clostridium difficile (NT5083)",
+    "Eggerthella lenta (NT5024)",
+    "Escherichia coli IAI1 (NT5077)",
+    "Eubacterium rectale (NT5009)",
+    "Fusobacterium nucleatum (NT5025)"
+  ],
+  "n_held_out": 8,
+  "train_strains": 32,
+  "train_pairs": 30459,
+  "test_pairs": 1950,
+  "test_prevalence": 0.12512820512820513,
+  "label_threshold": 0.01,
+  "seed": 42,
+  "params": "fixed defaults from 08_fdr_sweep.py",
+  "note": "Unseen strains get an all-zero strain one-hot, so prediction rests on drug chemistry alone. In the strain regime every drug is still in training; the combined regime removes both."
+}

@@ -1,0 +1,14 @@
+{
+  "model": "random_forest",
+  "candidates_completed": 3,
+  "cv_fits_completed": 15,
+  "mean_selection_cv_AP": 0.7278128821804725,
+  "std_selection_cv_AP": 0.03470482366228901,
+  "params": {
+    "model__n_estimators": 400,
+    "model__min_samples_leaf": 1,
+    "model__max_features": 0.1,
+    "model__max_depth": null,
+    "model__class_weight": "balanced"
+  }
+}

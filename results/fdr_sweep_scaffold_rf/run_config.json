@@ -1,0 +1,15 @@
+{
+  "split": "results/scaffold/cid_split.csv",
+  "split_sha256": "3c03944e576bbd2914e0138d82e879700f3d2444b067c878bbb4ed9dcc149fb1",
+  "seed": 42,
+  "params": {
+    "random_forest": {
+      "model__n_estimators": 200,
+      "model__max_depth": 20,
+      "model__min_samples_leaf": 2,
+      "model__max_features": "sqrt",
+      "model__class_weight": null
+    }
+  },
+  "note": "Hyperparameters fixed across cutoffs; not re-tuned."
+}

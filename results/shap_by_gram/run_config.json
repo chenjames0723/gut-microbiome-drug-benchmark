@@ -1,0 +1,13 @@
+{
+  "model": "results/scaffold/gradient_boosting_scaffold.joblib",
+  "split": "results/scaffold/cid_split.csv",
+  "examples_per_group": {
+    "positive": 400,
+    "negative": 400
+  },
+  "seed": 42,
+  "rank_spearman_positive_vs_negative": 0.9970588235294118,
+  "directions_agreeing": 14,
+  "descriptors": 16,
+  "scale": "raw log-odds"
+}

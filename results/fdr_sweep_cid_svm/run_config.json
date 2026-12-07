@@ -1,0 +1,13 @@
+{
+  "split": "results/rf_svm_quick/splits/cid_split.csv",
+  "split_sha256": "e2923c4e6a006f9038d8fabe92e048d00a229bfbce58433c60aa0893c872e29a",
+  "seed": 42,
+  "params": {
+    "svm": {
+      "model__C": 1,
+      "model__gamma": "scale",
+      "model__class_weight": "balanced"
+    }
+  },
+  "note": "Hyperparameters fixed across cutoffs; not re-tuned."
+}

@@ -1,0 +1,18 @@
+{
+  "split": "results/rf_svm_quick/splits/cid_split.csv",
+  "split_sha256": "e2923c4e6a006f9038d8fabe92e048d00a229bfbce58433c60aa0893c872e29a",
+  "seed": 42,
+  "params": {
+    "gradient_boosting": {
+      "model__learning_rate": 0.1,
+      "model__max_iter": 200,
+      "model__max_leaf_nodes": 31,
+      "model__l2_regularization": 0.0
+    },
+    "logistic_regression": {
+      "model__C": 0.01,
+      "model__class_weight": null
+    }
+  },
+  "note": "Hyperparameters fixed across cutoffs; not re-tuned."
+}

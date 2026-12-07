@@ -7,9 +7,9 @@ from rdkit.Chem import rdFingerprintGenerator
 RDLogger.DisableLog("rdApp.*")
 
 OUT = sys.argv[1]
-pv   = pd.read_pickle(f"{OUT}/pvalues.pkl")
-lib  = pd.read_pickle(f"{OUT}/library.pkl")
-sm   = pd.read_pickle(f"{OUT}/smiles.pkl")
+pv = pd.read_pickle(f"{OUT}/pvalues.pkl")
+lib = pd.read_pickle(f"{OUT}/library.pkl")
+sm = pd.read_pickle(f"{OUT}/smiles.pkl")
 strains = pd.read_pickle(f"{OUT}/strains.pkl")
 smcol = "ConnectivitySMILES" if "ConnectivitySMILES" in sm.columns else "CanonicalSMILES"
 

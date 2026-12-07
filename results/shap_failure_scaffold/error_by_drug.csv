@@ -1,0 +1,237 @@
+cid,drug_name,drug_class,n_pairs,n_positive,FP,FN,mistakes,error_rate
+2553,Carbadox,vet: anti-infectives,40,39,0,39,39,0.975
+6093,Niridazole,antiparasitics,40,39,0,39,39,0.975
+5094,Ronidazole,vet: antiparasitics,40,35,0,35,35,0.875
+5479,Tinidazole,antibiotics,40,34,0,34,34,0.85
+28061,Ornidazole,antibiotics,40,33,0,33,33,0.825
+3695,Imipenem,antibiotics,40,33,0,33,33,0.825
+4173,Metronidazole,antibiotics,40,33,0,33,33,0.825
+71815,Secnidazole,antiprotozoals,40,33,0,33,33,0.825
+5564,Triclosan,antiseptics,40,29,0,29,29,0.725
+3956,Loracarbef,antibiotics,40,28,0,28,28,0.7
+4621,Oxethazaine,human-targeted drugs,40,25,0,25,25,0.625
+4112,Methotrexate,human-targeted drugs,80,24,0,24,24,0.3
+5578,Trimethoprim,antibiotics,40,21,0,21,21,0.525
+3363,Floxuridine,human-targeted drugs,40,20,0,20,20,0.5
+1972,Amphotericin B,antifungals,40,0,18,0,18,0.45
+5803,"Tiratricol, 3,3',5-triiodothyroacetic acid",human-targeted drugs,40,14,2,14,16,0.4
+4568,Nystatine,antifungals,40,0,15,0,15,0.375
+2617,Cefazolin sodium salt,antibiotics,40,37,0,14,14,0.35
+47471,Butoconazole nitrate,antifungals,40,17,0,14,14,0.35
+4836,Tazobactam,antibiotics,40,14,0,14,14,0.35
+4912,Probucol,human-targeted drugs,40,0,14,0,14,0.35
+4746,Perhexiline maleate,human-targeted drugs,40,12,0,12,12,0.3
+5726,"Zidovudine, AZT",antivirals,40,12,0,12,12,0.3
+2262,Avermectin B1a,antiparasitics,40,11,0,11,11,0.275
+3267,Estradiol Valerate,human-targeted drugs,40,11,0,11,11,0.275
+3290,Ethopropazine hydrochloride,human-targeted drugs,40,11,0,11,11,0.275
+4926,Promazine hydrochloride,human-targeted drugs,40,11,0,11,11,0.275
+6256,Trifluridine,antivirals,40,11,0,11,11,0.275
+151165,Aprepitant,human-targeted drugs,40,10,0,10,10,0.25
+25201794,Dicumarol,human-targeted drugs,40,10,0,10,10,0.25
+4106,Methiothepin maleate,human-targeted drugs,40,10,1,9,10,0.25
+2675,Cefixime,antibiotics,40,25,9,0,9,0.225
+4167,Metixene hydrochloride,human-targeted drugs,40,9,0,9,9,0.225
+2729,Chlorprothixene hydrochloride,human-targeted drugs,40,8,0,7,7,0.175
+37392,Halofantrine hydrochloride,antiprotozoals,40,5,7,0,7,0.175
+5566,Trifluoperazine dihydrochloride,human-targeted drugs,40,6,1,6,7,0.175
+5574,Trimeprazine tartrate,human-targeted drugs,40,7,0,7,7,0.175
+5736,Zotepine,human-targeted drugs,40,7,0,7,7,0.175
+3372,Fluphenazine dihydrochloride,human-targeted drugs,40,5,1,5,6,0.15
+4034,Meclozine dihydrochloride,human-targeted drugs,40,8,0,6,6,0.15
+4834,Piperacillin sodium salt,antibiotics,40,37,0,6,6,0.15
+4927,Promethazine hydrochloride,human-targeted drugs,40,6,0,6,6,0.15
+2629,Cefoperazone dihydrate,antibiotics,40,35,2,3,5,0.125
+3085416,Ivermectin,antiparasitics,40,5,0,5,5,0.125
+3687,Idoxuridine,antivirals,40,5,0,5,5,0.125
+4493,Nilutamide,human-targeted drugs,40,2,3,2,5,0.125
+4748,Perphenazine,human-targeted drugs,40,4,1,4,5,0.125
+4917,Prochlorperazine dimaleate,human-targeted drugs,40,6,0,5,5,0.125
+5471,Ticarcillin sodium,antibiotics,40,36,0,5,5,0.125
+2726,Chlorpromazine hydrochloride,human-targeted drugs,40,6,0,4,4,0.1
+3085006,Thiethylperazine dimalate,human-targeted drugs,40,4,0,4,4,0.1
+39764,Vecuronium bromide,human-targeted drugs,40,4,0,4,4,0.1
+60787,Saquinavir mesylate,antivirals,40,4,0,4,4,0.1
+74989,Atovaquone,antiprotozoals,25,2,1,2,3,0.12
+853,Thyroxine (L),human-targeted drugs,39,3,0,3,3,0.07692307692307693
+1546,Cladribine,human-targeted drugs,40,3,0,3,3,0.075
+17675,Troleandomycin,antibiotics,40,33,3,0,3,0.075
+3242,Epirizole,human-targeted drugs,40,3,0,3,3,0.075
+4196,Mifepristone,human-targeted drugs,40,3,0,3,3,0.075
+5568,Triflupromazine hydrochloride,human-targeted drugs,40,2,1,2,3,0.075
+60795,Aripiprazole,human-targeted drugs,40,3,0,3,3,0.075
+6398970,Cefdinir,antibiotics,40,33,2,1,3,0.075
+22529,"Mebhydroline 1,5-naphtalenedisulfonate",human-targeted drugs,40,2,0,2,2,0.05
+2631,Cefotaxime sodium salt,antibiotics,40,35,1,1,2,0.05
+3334,Fenbendazole,antiparasitics,40,2,0,2,2,0.05
+3899,Leflunomide,human-targeted drugs,40,2,0,2,2,0.05
+3954,Loperamide hydrochloride,human-targeted drugs,40,2,0,2,2,0.05
+4259,Moxifloxacin,antibiotics,40,39,0,2,2,0.05
+5070,Riluzole hydrochloride,human-targeted drugs,40,2,0,2,2,0.05
+5517,Tosufloxacin hydrochloride,antibiotics,40,40,0,2,2,0.05
+5857,Lynestrenol,human-targeted drugs,40,2,0,2,2,0.05
+6077,Acetopromazine maleate salt,human-targeted drugs,40,2,0,2,2,0.05
+104865,Bosentan,human-targeted drugs,40,1,0,1,1,0.025
+1869,N6-methyladenosine,non-drugs,40,1,0,1,1,0.025
+191,Vidarabine,antivirals,40,1,0,1,1,0.025
+2318,Benfluorex hydrochloride,human-targeted drugs,40,1,0,1,1,0.025
+2710,Chlorcyclizine hydrochloride,human-targeted drugs,40,1,0,1,1,0.025
+3062,Digoxin,human-targeted drugs,40,1,0,1,1,0.025
+3157,Doxazosin mesylate,human-targeted drugs,40,1,0,1,1,0.025
+3335,Fenbufen,human-targeted drugs,40,1,0,1,1,0.025
+3367,Fludarabine,human-targeted drugs,40,1,0,1,1,0.025
+3916,Methotrimeprazine maleat salt,human-targeted drugs,40,1,0,1,1,0.025
+4495,Nimesulide,human-targeted drugs,40,1,0,1,1,0.025
+5066,Ribostamycin sulfate salt,antibiotics,40,1,0,1,1,0.025
+5381226,Rifampicin,antibiotics,40,39,1,0,1,0.025
+5522,Tracazolate hydrochloride,non-drugs,40,1,0,1,1,0.025
+5557,Tribenoside,human-targeted drugs,40,1,0,1,1,0.025
+59693,Fadrozole hydrochloride,human-targeted drugs,40,1,0,1,1,0.025
+60752,Ibutilide fumarate,human-targeted drugs,40,1,0,1,1,0.025
+60853,Ziprasidone  Hydrochloride,human-targeted drugs,40,1,0,1,1,0.025
+401,(S)-(-)-Cycloserine,antibiotics,80,1,0,1,1,0.0125
+10302,"Isoquinoline, 6,7-dimethoxy-1-methyl-1,2,3,4-tetrahydro, hydrochloride",non-drugs,40,0,0,0,0,0.0
+104741,Fulvestrant,human-targeted drugs,40,0,0,0,0,0.0
+1065,Quinidine hydrochloride monohydrate,antiprotozoals,40,0,0,0,0,0.0
+10660,Dimenhydrinate,human-targeted drugs,40,0,0,0,0,0.0
+1130,Thiamine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+15478,Digoxigenin,non-drugs,40,0,0,0,0,0.0
+197712,Ambrisentan,human-targeted drugs,40,0,0,0,0,0.0
+1981,Acemetacin,human-targeted drugs,40,0,0,0,0,0.0
+2022,Acyclovir,antivirals,40,0,0,0,0,0.0
+2092,Alfuzosin hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+2122,Althiazide,human-targeted drugs,40,0,0,0,0,0.0
+2145,"Glutethimide, para-amino",human-targeted drugs,40,0,0,0,0,0.0
+2159,Amisulpride,human-targeted drugs,40,0,0,0,0,0.0
+2160,Amitryptiline hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+2196,Aniracetam,human-targeted drugs,40,0,0,0,0,0.0
+2200,Antazoline hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+224,Adenosine 5'-monophosphate monohydrate,non-drugs,40,0,0,0,0,0.0
+2311,Benazepril HCl,human-targeted drugs,40,0,0,0,0,0.0
+23986046,Bephenium hydroxynaphthoate,antiparasitics,40,0,0,0,0,0.0
+2462,Budesonide,human-targeted drugs,40,0,0,0,0,0.0
+2471,Bumetanide,human-targeted drugs,40,0,0,0,0,0.0
+25294,Chloropyramine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+2550,Captopril,human-targeted drugs,40,0,0,0,0,0.0
+2662,Celecoxib,human-targeted drugs,40,0,0,0,0,0.0
+2678,Cetirizine dihydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+2732,Chlorthalidone,human-targeted drugs,40,0,0,0,0,0.0
+2756,Cimetidine,human-targeted drugs,40,0,0,0,0,0.0
+2769,Cisapride,human-targeted drugs,40,0,0,0,0,0.0
+2780,Clebopride maleate,human-targeted drugs,40,0,0,0,0,0.0
+2818,Clozapine,human-targeted drugs,40,0,0,0,0,0.0
+2866,Yohimbine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+2965,Debrisoquin sulfate,human-targeted drugs,40,0,0,0,0,0.0
+2974,Dehydrocholic acid,non-drugs,40,0,0,0,0,0.0
+3032788,Alcuronium chloride,human-targeted drugs,39,0,0,0,0,0.0
+3059,Diflunisal,human-targeted drugs,40,0,0,0,0,0.0
+3066,Dihydroergotamine tartrate,human-targeted drugs,40,0,0,0,0,0.0
+3081,Dimethadione,human-targeted drugs,40,0,0,0,0,0.0
+3108,Dipyridamole,human-targeted drugs,40,0,0,0,0,0.0
+3148,Dolasetron mesilate,human-targeted drugs,40,0,0,0,0,0.0
+3158,Doxepin hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+3168,Droperidol,human-targeted drugs,40,0,0,0,0,0.0
+3180,Dyclonine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+32169,Articaine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+3243,Epitiostanol,human-targeted drugs,40,0,0,0,0,0.0
+3269,Estriol,human-targeted drugs,40,0,0,0,0,0.0
+3276,Etanidazole,antiprotozoals,40,0,0,0,0,0.0
+3285,Ethinylestradiol,human-targeted drugs,40,0,0,0,0,0.0
+3292,Ethotoin,human-targeted drugs,40,0,0,0,0,0.0
+3304,Ethynodiol diacetate,human-targeted drugs,40,0,0,0,0,0.0
+3305,"Etidronic acid, disodium salt",human-targeted drugs,40,0,0,0,0,0.0
+3324,Famciclovir,antivirals,40,0,0,0,0,0.0
+3332,Felbinac,human-targeted drugs,40,0,0,0,0,0.0
+3342,Fenoprofen calcium salt dihydrate,human-targeted drugs,40,0,0,0,0,0.0
+3379,Flunisolide,human-targeted drugs,40,0,0,0,0,0.0
+3381,Fluocinolone acetonide,human-targeted drugs,40,0,0,0,0,0.0
+3382,Fluocinonide,human-targeted drugs,40,0,0,0,0,0.0
+3394,Flurbiprofen,human-targeted drugs,40,0,0,0,0,0.0
+3408,Formestane,human-targeted drugs,40,0,0,0,0,0.0
+34312,Oxcarbazepine,human-targeted drugs,40,0,0,0,0,0.0
+3440,Furosemide,human-targeted drugs,40,0,0,0,0,0.0
+3449,Galanthamine hydrobromide,human-targeted drugs,40,0,0,0,0,0.0
+3454,Ganciclovir,antivirals,40,0,0,0,0,0.0
+3510,Granisetron,human-targeted drugs,40,0,0,0,0,0.0
+3639,Hydrochlorothiazide,human-targeted drugs,40,0,0,0,0,0.0
+3647,Hydroflumethiazide,human-targeted drugs,40,0,0,0,0,0.0
+3658,Hydroxyzine dihydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+36811,Dobutamine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+3689,Ifenprodil tartrate,human-targeted drugs,40,0,0,0,0,0.0
+3715,Indomethacin,human-targeted drugs,40,0,0,0,0,0.0
+3724,Iodixanol,human-targeted drugs,40,0,0,0,0,0.0
+3752,Irsogladine maleate,human-targeted drugs,40,0,0,0,0,0.0
+3784,Isradipine,human-targeted drugs,40,0,0,0,0,0.0
+3869,Labetalol hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+3877,Lamivudine,antivirals,40,0,0,0,0,0.0
+39042,Bezafibrate,human-targeted drugs,40,0,0,0,0,0.0
+3914,(-) -Levobunolol hydrochloride,human-targeted drugs,80,0,0,0,0,0.0
+3915,Levocabastine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+4011,Maprotiline hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+4060,Mephenytoin,human-targeted drugs,40,0,0,0,0,0.0
+4080,Ethynylestradiol 3-methyl ether,human-targeted drugs,40,0,0,0,0,0.0
+4101,Methenamine,antibiotics,40,0,0,0,0,0.0
+4165,Meticrane,human-targeted drugs,40,0,0,0,0,0.0
+41781,Torsemide,human-targeted drugs,40,0,0,0,0,0.0
+4199,Minaprine dihydrochloride,human-targeted drugs,39,0,0,0,0,0.0
+4238,Molsidomine,human-targeted drugs,40,0,0,0,0,0.0
+4411,Nadolol,human-targeted drugs,40,0,0,0,0,0.0
+4425,Naloxone hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+4436,Naphazoline hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+450,Estradiol-17 beta,human-targeted drugs,40,0,0,0,0,0.0
+4543,Nortriptyline hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+4547,Repaglinide,human-targeted drugs,40,0,0,0,0,0.0
+4567,Nylidrin,human-targeted drugs,40,0,0,0,0,0.0
+4641,Oxyphenbutazone,human-targeted drugs,40,0,0,0,0,0.0
+4725,Penciclovir,antivirals,40,0,0,0,0,0.0
+4727,Penicillamine,human-targeted drugs,40,0,0,0,0,0.0
+4781,Phenylbutazone,human-targeted drugs,40,0,0,0,0,0.0
+4816,Picrotoxinin,non-drugs,40,0,0,0,0,0.0
+4909,Primidone,human-targeted drugs,40,0,0,0,0,0.0
+4932,Propafenone hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+4992,Pyrilamine maleate,human-targeted drugs,40,0,0,0,0,0.0
+5005,Quinapril HCl,human-targeted drugs,40,0,0,0,0,0.0
+5042,Rebamipide,human-targeted drugs,40,0,0,0,0,0.0
+5092,Rolipram,non-drugs,40,0,0,0,0,0.0
+50942,Doxofylline,human-targeted drugs,40,0,0,0,0,0.0
+5118,Raclopride,non-drugs,40,0,0,0,0,0.0
+5155,Stavudine,antivirals,40,0,0,0,0,0.0
+5291,Imatinib,human-targeted drugs,40,0,0,0,0,0.0
+5330,Sulfamethoxypyridazine,antibiotics,40,0,0,0,0,0.0
+5355,Sulpiride,human-targeted drugs,40,0,0,0,0,0.0
+5362,Suxibuzone,human-targeted drugs,40,0,0,0,0,0.0
+5387,Telenzepine dihydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+5404,Terconazole,antifungals,40,0,0,0,0,0.0
+5430,Tiabendazole,antifungals,40,0,0,0,0,0.0
+5508,Tolmetin sodium salt dihydrate,human-targeted drugs,40,0,0,0,0,0.0
+5560,Trichlormethiazide,human-targeted drugs,40,0,0,0,0,0.0
+5576,Trimethadione,human-targeted drugs,40,0,0,0,0,0.0
+5587,Tripelennamine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+5588,Triprolidine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+5639,Urapidil hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+564,Aminocaproic acid,human-targeted drugs,40,0,0,0,0,0.0
+5645,Chenodiol,human-targeted drugs,80,0,0,0,0,0.0
+5647,Valacyclovir hydrochloride,antivirals,40,0,0,0,0,0.0
+5662,L(-)-vesamicol hydrochloride,non-drugs,40,0,0,0,0,0.0
+5668,Vincamine,human-targeted drugs,40,0,0,0,0,0.0
+56971,Ipsapirone,non-drugs,40,0,0,0,0,0.0
+5733,Zomepirac sodium salt,human-targeted drugs,40,0,0,0,0,0.0
+5734,Zonisamide,human-targeted drugs,40,0,0,0,0,0.0
+5735,Zopiclone,human-targeted drugs,40,0,0,0,0,0.0
+5849,Pentolinium bitartrate,human-targeted drugs,40,0,0,0,0,0.0
+5860,Methylatropine nitrate,human-targeted drugs,40,0,0,0,0,0.0
+598,Mesna,human-targeted drugs,40,0,0,0,0,0.0
+60852,Ibandronate sodium,human-targeted drugs,40,0,0,0,0,0.0
+60864,Olopatadine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+60877,(-)-Emtricitabine,antivirals,40,0,0,0,0,0.0
+6634,Sulfachloropyridazine,vet: anti-infectives,40,0,0,0,0,0.0
+6726,Cyclizine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+8362,Homosalate,non-drugs,40,0,0,0,0,0.0
+861,Liothyronine,human-targeted drugs,40,0,0,0,0,0.0
+8932,Digitoxigenin,human-targeted drugs,40,0,0,0,0,0.0
+925,Nadide,non-drugs,40,0,0,0,0,0.0
+9417,Opipramol dihydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+9418,Dibenzepine hydrochloride,human-targeted drugs,40,0,0,0,0,0.0
+9429,Thioproperazine dimesylate,human-targeted drugs,40,0,0,0,0,0.0
+9791,Adrenosterone,human-targeted drugs,40,0,0,0,0,0.0
+9903,Lithocholic acid,non-drugs,40,0,0,0,0,0.0

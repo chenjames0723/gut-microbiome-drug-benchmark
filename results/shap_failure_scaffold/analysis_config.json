@@ -1,0 +1,39 @@
+{
+  "model_file": "results/scaffold/gradient_boosting_scaffold.joblib",
+  "model_sha256": "25ddf2dd8bf2932026240986f89964c668b5354f0566264148c960b26f448491",
+  "split_file": "results/scaffold/cid_split.csv",
+  "split_sha256": "3c03944e576bbd2914e0138d82e879700f3d2444b067c878bbb4ed9dcc149fb1",
+  "data_dir": "data/processed",
+  "out_dir": "results/shap_failure_scaffold",
+  "seed": 42,
+  "positive_label": "pval < 0.01",
+  "classification_threshold": 0.5,
+  "shap_samples": 402,
+  "shap_output_scale": "raw log odds (not probability)",
+  "shap_method": "TreeExplainer tree_path_dependent",
+  "shap_additivity_max_abs_error": 3.7836400679225335e-13,
+  "test_metrics": {
+    "n_pairs": 9582,
+    "n_positive": 1121,
+    "prevalence": 0.11699018993946984,
+    "AUROC": 0.7890085706775939,
+    "AUPRC_AP": 0.5298215914093244,
+    "Precision": 0.8167770419426048,
+    "Recall": 0.33006244424620873,
+    "F1": 0.4701397712833545
+  },
+  "confusion_counts": {
+    "TP": 370,
+    "FP": 83,
+    "TN": 8378,
+    "FN": 751
+  },
+  "scikit_learn_version": "1.9.1",
+  "shap_version": "0.54.1",
+  "study_limitations": [
+    "Observational model explanation, not chemical causation.",
+    "FDR-adjusted p-value is the outcome label, not a clinical outcome.",
+    "SHAP depends on the data distribution, correlated fingerprints and strain identity.",
+    "Original CID holdout is not a scaffold-disjoint new-chemotype test."
+  ]
+}

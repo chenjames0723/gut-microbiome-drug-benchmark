@@ -1,0 +1,13 @@
+{
+  "model": "gradient_boosting",
+  "candidates_completed": 3,
+  "cv_fits_completed": 15,
+  "mean_selection_cv_AP": 0.6945088145533725,
+  "std_selection_cv_AP": 0.030162596573729876,
+  "params": {
+    "model__max_leaf_nodes": 15,
+    "model__max_iter": 100,
+    "model__learning_rate": 0.1,
+    "model__l2_regularization": 0.0
+  }
+}

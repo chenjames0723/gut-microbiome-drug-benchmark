@@ -1,0 +1,11 @@
+{
+  "model": "logistic_regression",
+  "candidates_completed": 3,
+  "cv_fits_completed": 15,
+  "mean_selection_cv_AP": 0.639326103475305,
+  "std_selection_cv_AP": 0.027546588012597448,
+  "params": {
+    "model__class_weight": "balanced",
+    "model__C": 0.006309573444801929
+  }
+}

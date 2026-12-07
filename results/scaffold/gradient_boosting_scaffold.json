@@ -1,0 +1,24 @@
+{
+  "split": "results/scaffold/cid_split.csv",
+  "split_sha256": "3c03944e576bbd2914e0138d82e879700f3d2444b067c878bbb4ed9dcc149fb1",
+  "label_threshold": 0.01,
+  "seed": 42,
+  "params": {
+    "model__learning_rate": 0.1,
+    "model__max_iter": 200,
+    "model__max_leaf_nodes": 31,
+    "model__l2_regularization": 0.0
+  },
+  "early_stopping": "False",
+  "n_train_pairs": 38243,
+  "n_test_pairs": 9582,
+  "test_metrics": {
+    "n_pairs": 9582,
+    "positive_rate": 0.11699018993946984,
+    "AUPRC_AP": 0.5298215914093244,
+    "AUROC": 0.7890085706775939,
+    "Precision": 0.8167770419426048,
+    "Recall": 0.33006244424620873,
+    "F1": 0.4701397712833545
+  }
+}

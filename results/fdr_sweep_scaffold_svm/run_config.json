@@ -1,0 +1,13 @@
+{
+  "split": "results/scaffold/cid_split.csv",
+  "split_sha256": "3c03944e576bbd2914e0138d82e879700f3d2444b067c878bbb4ed9dcc149fb1",
+  "seed": 42,
+  "params": {
+    "svm": {
+      "model__C": 1,
+      "model__gamma": "scale",
+      "model__class_weight": "balanced"
+    }
+  },
+  "note": "Hyperparameters fixed across cutoffs; not re-tuned."
+}

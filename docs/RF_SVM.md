@@ -4,7 +4,7 @@ This extension adds `src/05_train_RF_SVM.py` and `requirements-rf-svm.txt`. The 
 
 ## Current run status
 
-The processed data are available. Data loading and the complete workflow on a real-data subset have been verified. A full-data run with one candidate per model has started in Jupyter; its latest observed progress was `random_forest: outer fold 1/5`. Completion and full-data performance have not yet been verified. The planned 20-candidate search has not been completed.
+The full-data run with one candidate per model has completed. Its outputs are committed under `results/rf_svm_quick/`, covering nested CV metrics, held-out test metrics, Gram-stratified metrics, the CID split and the fitted parameters. The planned 20-candidate search has not been run, so these figures reflect a single parameter candidate per model and should not be read as tuned performance.
 
 The existing Jupyter run keeps the output path supplied when it was started. The model-based paths below apply to future runs. Do not interrupt or rename an active run's output folder to match this documentation. After it finishes, the completed output folder can be renamed for sharing; retain the saved configuration as a record of the original command.
 
@@ -27,12 +27,6 @@ This updated archive includes the processed dataset supplied by the team in `dat
 - `fp.npy`, `desc.npy`, and `desc_names.pkl`.
 
 Load pickle files only from trusted sources.
-
-Run the checks:
-
-```bash
-python -m unittest discover -s tests -v
-```
 
 Run the training pipeline:
 
