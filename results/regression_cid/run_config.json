@@ -1,0 +1,32 @@
+{
+  "split": "results/rf_svm_quick/splits/cid_split.csv",
+  "split_sha256": "e2923c4e6a006f9038d8fabe92e048d00a229bfbce58433c60aa0893c872e29a",
+  "aucs": "data/raw/aucs.tsv",
+  "label_threshold": 0.01,
+  "seed": 42,
+  "params": {
+    "learning_rate": 0.1,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "l2_regularization": 0.0,
+    "early_stopping": false
+  },
+  "metrics": {
+    "n_train_pairs": 38073,
+    "n_test_pairs": 9752,
+    "pairs_dropped_missing_auc": 0,
+    "target_mean_train": 0.9180732284168901,
+    "target_mean_test": 0.9013189409559058,
+    "R2": 0.33829922353043507,
+    "MAE": 0.12727782853420772,
+    "spearman_rho": 0.3594616967394207,
+    "spearman_p": 2.6476955446487857e-295,
+    "baseline_R2": -0.0036673753834148837,
+    "baseline_MAE": 0.16347173909116225,
+    "median_replicate_sd": 0.03990706597909195,
+    "MAE_over_replicate_sd": 3.189355704598552,
+    "hit_rate_test": 0.13443396226415094,
+    "AUPRC_from_regression": 0.5989480611913666,
+    "AUROC_from_regression": 0.8677765647694486
+  }
+}

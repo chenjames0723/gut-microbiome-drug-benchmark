@@ -190,3 +190,45 @@ directions agree for **14 of 16** descriptors. The model has learned one chemica
 it to both groups, so the higher Gram-negative miss rate (71.7% against 63.0%) is that rule
 fitting them less well, not a different rule. This answers the proposal's shared-versus-strain-
 specific question: shared.
+
+## 6. Whether the attribution is one drug class
+
+`14_shap_drug_class.py` splits the scaffold model's held-out SHAP values by the `drug_class` field
+in `drugs.pkl`, then recomputes the global descriptor ranking with each class dropped in turn.
+
+| Drug class | Share of pairs | Share of SHAP mass | Mass per pair |
+|---|---:|---:|---:|
+| human-targeted drugs | 71.7% | 69.0% | 0.96 |
+| antibiotics | 9.4% | 11.5% | 1.23 |
+| non-drugs | 6.3% | 6.0% | 0.95 |
+| antivirals | 5.6% | 5.2% | 0.92 |
+
+The largest class carries slightly less attribution than its share of rows. Leave-one-class-out
+rank correlation against the full ranking is **0.982 at worst** (dropping human-targeted drugs,
+72% of the data) and 0.997 or better for every other class, with `desc_MolWt` the top descriptor
+in all ten variants. Antibiotics are the only group meaningfully above their weight at 1.23x,
+which is what a chemistry-driven model should show. The ranking is not one class's artifact.
+
+## 7. Regression on the continuous growth AUC
+
+`13_regression_auc.py` takes the median `normAUC` across replicates per drug-strain pair from
+`data/raw/aucs.tsv`, joins it onto the modelling table (47,825 of 47,825 pairs match, none
+dropped), and fits a `HistGradientBoostingRegressor` with the same features, splits and
+hyperparameters as the classifier.
+
+| Measure | CID split | Scaffold split |
+|---|---:|---:|
+| R2 | 0.338 | 0.270 |
+| Spearman rho | 0.359 | 0.255 |
+| MAE | 0.127 | 0.120 |
+| Mean-predictor MAE | 0.164 | 0.153 |
+| MAE / median replicate SD | 3.19x | 3.09x |
+| AUROC ranking by predicted AUC | 0.868 | 0.792 |
+| AUROC, classifier on same split | 0.873 | 0.789 |
+
+Two results. Ranking pairs by predicted growth AUC matches the classifier trained on the hit calls
+(0.792 against 0.789 on the scaffold split), so collapsing the growth curve into a binary label
+discarded no usable signal. And model error is about **3.1x the median replicate SD**, which is
+the noise-floor comparison the proposal asked for: the assay is far more precise than the model,
+so the remaining error is the model's. The scaffold penalty appears in regression too (R2 0.338 to
+0.270), so it is not an artifact of the classification threshold.

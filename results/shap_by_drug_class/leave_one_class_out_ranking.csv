@@ -1,0 +1,11 @@
+class_dropped,pairs_remaining,rank_spearman_vs_full,top_feature_without,top_feature_full
+human-targeted drugs,849,0.9823529411764707,desc_MolWt,desc_MolWt
+antibiotics,2718,0.9970588235294118,desc_MolWt,desc_MolWt
+non-drugs,2810,0.9970588235294118,desc_MolWt,desc_MolWt
+antivirals,2831,0.9970588235294118,desc_MolWt,desc_MolWt
+antifungals,2942,1.0,desc_MolWt,desc_MolWt
+antiparasitics,2942,1.0,desc_MolWt,desc_MolWt
+antiprotozoals,2950,1.0,desc_MolWt,desc_MolWt
+vet: anti-infectives,2977,1.0,desc_MolWt,desc_MolWt
+antiseptics,2991,1.0,desc_MolWt,desc_MolWt
+vet: antiparasitics,2990,1.0,desc_MolWt,desc_MolWt

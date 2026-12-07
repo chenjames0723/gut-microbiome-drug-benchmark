@@ -1,0 +1,20 @@
+{
+  "model": "results/scaffold/gradient_boosting_scaffold.joblib",
+  "split": "results/scaffold/cid_split.csv",
+  "pairs_explained": 3000,
+  "seed": 42,
+  "min_pairs_per_class": 120,
+  "classes_reported": [
+    "antibiotics",
+    "antivirals",
+    "human-targeted drugs",
+    "non-drugs"
+  ],
+  "largest_share_of_shap_mass": {
+    "drug_class": "human-targeted drugs",
+    "share": 0.6899243141288935,
+    "share_of_pairs": 0.717
+  },
+  "worst_leave_one_class_out_spearman": 0.9823529411764707,
+  "scale": "raw log-odds"
+}
