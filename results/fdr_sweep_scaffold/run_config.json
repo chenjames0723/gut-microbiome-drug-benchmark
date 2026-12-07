@@ -1,0 +1,18 @@
+{
+  "split": "results/scaffold/cid_split.csv",
+  "split_sha256": "3c03944e576bbd2914e0138d82e879700f3d2444b067c878bbb4ed9dcc149fb1",
+  "seed": 42,
+  "params": {
+    "gradient_boosting": {
+      "model__learning_rate": 0.1,
+      "model__max_iter": 200,
+      "model__max_leaf_nodes": 31,
+      "model__l2_regularization": 0.0
+    },
+    "logistic_regression": {
+      "model__C": 0.01,
+      "model__class_weight": null
+    }
+  },
+  "note": "Hyperparameters fixed across cutoffs; not re-tuned."
+}

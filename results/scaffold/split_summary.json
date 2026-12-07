@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "label_threshold": 0.01,
+  "force_train_above": 20,
+  "acyclic_handling": "each its own group",
+  "acyclic_cids": 35,
+  "overall": {
+    "cids": 1180,
+    "pairs": 47825,
+    "positive_rate": 0.11692629377940408,
+    "scaffold_groups": 765
+  },
+  "train": {
+    "cids": 944,
+    "pairs": 38243,
+    "positive_rate": 0.1169102842350234,
+    "scaffold_groups": 602
+  },
+  "test": {
+    "cids": 236,
+    "pairs": 9582,
+    "positive_rate": 0.11699018993946984,
+    "scaffold_groups": 163
+  },
+  "scaffold_groups_shared_between_train_and_test": 0,
+  "old_cid_split_leakage": {
+    "test_drugs_with_ring_scaffold": 232,
+    "share_whose_scaffold_also_in_training": 0.1724137931034483,
+    "note": "Fraction of old CID-split test drugs that have a training analogue with the same scaffold."
+  }
+}
