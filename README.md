@@ -131,9 +131,10 @@ since drug names will otherwise raise `UnicodeEncodeError` on a cp1252 console.
 
 Team project for INFO 5600 (AI for Healthcare), Cornell Tech, Fall 2026.
 
-> **[REPLACE BEFORE PUBLISHING]** One line naming who built what, for example:
-> "Data pipeline, split-regime benchmark, matched tuning, SHAP and regression analysis
-> by James Chen. Random forest and SVM training module by <teammate>."
+Data pipeline and quality audit, split-regime benchmark, matched-budget tuning, SHAP and
+failure analysis, strain hold-out and growth-AUC regression by James Chen. The random
+forest and SVM training module (`src/05_train_RF_SVM.py`, `docs/RF_SVM.md`) was
+contributed by a project teammate.
 
 ## License
 
