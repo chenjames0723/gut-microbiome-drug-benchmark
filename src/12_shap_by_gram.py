@@ -1,7 +1,7 @@
 """Feature effects split by Gram stain, on the scaffold-held-out model.
 
-The proposal asks to compare feature effects across Gram-positive and Gram-negative strains,
-not only error rates. This takes the model behind the scaffold numbers, samples held-out
+This compares feature effects across Gram-positive and Gram-negative strains, not only
+error rates. This takes the model behind the scaffold numbers, samples held-out
 examples from each Gram group and reports mean absolute and mean signed SHAP per descriptor,
 so magnitude and direction can be compared side by side.
 

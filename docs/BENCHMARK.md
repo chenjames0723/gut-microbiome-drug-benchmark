@@ -1,6 +1,6 @@
 # Split regimes and published benchmarks
 
-Phase 2 deliverable. Four models scored under three split regimes with identical
+Four models scored under three split regimes with identical
 features, identical fixed hyperparameters and 5-fold CV, so the only thing varying
 between columns is which rows are allowed into training.
 
@@ -20,8 +20,8 @@ python src/06_split_regimes.py --regime scaffold --out results/regime_scaffold
 | grouped | PubChem CID (1,180 groups) | the drug |
 | scaffold | Bemis-Murcko scaffold (731 groups) | the chemical scaffold |
 
-`random` is the protocol published models use. It is included because the project
-needs it as a reference point, not because it is defensible.
+`random` is the protocol published models use. It is included as a reference point,
+not because it is defensible.
 
 ## Results
 
@@ -86,14 +86,14 @@ drug and recall its label.
 McCoubrey removed low-activity drugs down to 467 of the original library, so their
 task has a different class balance and a different chemical space. Wang predicts a
 single label per compound rather than per drug-strain pair, which is a different
-problem. Our extra trees entry is the closest architectural match to McCoubrey's
+problem. The extra trees entry here is the closest architectural match to McCoubrey's
 tuned extra trees.
 
 What can be said is narrower and still useful. Published work on this dataset reports
-performance under a protocol that, on our data and our models, inflates AUPRC by 0.16
-to 0.40 and leaves the model ranking unreliable. No published result we found reports
-a scaffold split, so no published number describes performance on genuinely novel
-chemistry.
+performance under a protocol that, on this data and these models, inflates AUPRC by
+0.16 to 0.40 and leaves the model ranking unreliable. No published result found
+reports a scaffold split, so no published number describes performance on genuinely
+novel chemistry.
 
 ## Caveats
 
@@ -102,9 +102,9 @@ since tuning is held constant along with everything else, but the absolute value
 a floor rather than a ceiling.
 
 `src/06_split_regimes.py --trials N` gives every model the same N candidates in an
-inner 3-fold search, which is the equal-budget harness Phase 2 called for. It has not
-been run at scale. On two cores a run at `--trials 5` is several hours, so the budget
-is a decision for whoever picks the task up.
+inner 3-fold search, which is the equal-budget harness. It has not been run at scale
+here. On two cores a run at `--trials 5` is several hours. The matched-budget
+comparison that was run is in `docs/MATCHED_AND_SPLIT_RESULTS.md` section 2.
 
 One scaffold holds 144 drugs (benzene) and 599 of the 731 scaffolds are singletons,
 so the scaffold folds are uneven. A cluster-based split would be a useful robustness

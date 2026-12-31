@@ -1,14 +1,14 @@
 # Matched tuning and the controlled split comparison
 
-Runs from 2026-12-07 that close the two open problems stated at the mid-checkpoint. All
-numbers below come from scripts in this repo on the committed splits, seed 42, label
+Runs from 2026-12-07 that close the two open problems left by the earlier model
+comparison. All numbers below come from scripts in this repo on the committed splits, seed 42, label
 threshold FDR < 0.01 unless stated.
 
 ## 1. The CID-to-scaffold drop is real, and it is not a tuning artifact
 
-The mid-checkpoint deck compared GB AUROC 0.883 on the CID split against 0.789 on the
-scaffold split and correctly refused to call it a split penalty, because the 0.883 run was
-tuned and the 0.789 run used fixed defaults. Running both splits through
+An earlier comparison put GB AUROC at 0.883 on the CID split against 0.789 on the
+scaffold split, and correctly refused to call that a split penalty, because the 0.883 run
+was tuned and the 0.789 run used fixed defaults. Running both splits through
 `08_fdr_sweep.py` with the same pipeline, the same fixed hyperparameters and the same seed
 makes it a controlled comparison.
 
@@ -75,7 +75,7 @@ Selected parameters and per-candidate CV records are under
 
 The committed `results/shap_failure/` ran against the CID split
 (`analysis_config.json` records `rf_svm_quick/splits/cid_split.csv`, 9,752 pairs, 13.4%
-positive), which is the split section 7 of the deck identifies as leakier. Re-running on the
+positive), which is the leakier of the two splits. Re-running on the
 scaffold split needs a model fitted on that split's training partition, which is what
 `10_fit_for_shap.py` produces. Output in `results/shap_failure_scaffold/`.
 
@@ -122,7 +122,7 @@ chemotype in test, and the model misses essentially every inhibitory pair in it.
 selected local example is Metronidazole against *Akkermansia muciniphila*, a true positive
 scored at 0.08% inhibition probability.
 
-This is a direct answer to RQ2. The model does not generalise to a chemotype absent from
+This is the central negative result. The model does not generalise to a chemotype absent from
 training, and the cost is concentrated in whole mechanistic classes rather than spread
 evenly. The CID split hides this: its worst cases (chlorhexidine, linezolid, novobiocin,
 niclosamide, thiostrepton) are unrelated broad-spectrum antimicrobials with no shared
@@ -137,8 +137,7 @@ scaffold.
 - **The matched budget is 3 candidates, not the 20 promised.** A 20-candidate run across four
   models costs roughly 5.5 hours here, almost all of it SVM at about 11 minutes per
   candidate. Three candidates is genuinely matched across models, which is what the fairness
-  problem required, but it is a smaller search than the proposal stated and should be
-  described that way.
+  problem required, but it is a small search and should be described that way.
 - **All scaffold numbers use fixed defaults, not tuned settings.** Since tuning moved RF a
   long way on the CID split, a tuned scaffold run would likely raise these.
 
@@ -164,9 +163,9 @@ python src/08_fdr_sweep.py --split results/scaffold/cid_split.csv \
 On Windows set `PYTHONIOENCODING=utf-8` first, since the console uses cp1252 and drug names
 in the output will otherwise raise `UnicodeEncodeError`.
 
-## 4. Strain hold-out, and the regime the proposal implied
+## 4. Strain hold-out
 
-The third split regime from the proposal. `11_strain_holdout.py` holds out 8 of 40 strains,
+The third split regime. `11_strain_holdout.py` holds out 8 of 40 strains,
 Gram balance preserved; unseen strains get an all-zero strain one-hot, so prediction rests on
 drug chemistry alone. AUPRC at fixed defaults, FDR < 0.01:
 
@@ -188,8 +187,8 @@ honest worst case. The ordering says the binding constraint is chemistry, not bi
 examples of the scaffold model. Descriptor importances correlate at **Spearman 0.997** and
 directions agree for **14 of 16** descriptors. The model has learned one chemical rule and applies
 it to both groups, so the higher Gram-negative miss rate (71.7% against 63.0%) is that rule
-fitting them less well, not a different rule. This answers the proposal's shared-versus-strain-
-specific question: shared.
+fitting them less well, not a different rule. The learned chemistry is shared across Gram
+groups rather than strain-specific.
 
 ## 6. Whether the attribution is one drug class
 
@@ -229,6 +228,6 @@ hyperparameters as the classifier.
 Two results. Ranking pairs by predicted growth AUC matches the classifier trained on the hit calls
 (0.792 against 0.789 on the scaffold split), so collapsing the growth curve into a binary label
 discarded no usable signal. And model error is about **3.1x the median replicate SD**, which is
-the noise-floor comparison the proposal asked for: the assay is far more precise than the model,
-so the remaining error is the model's. The scaffold penalty appears in regression too (R2 0.338 to
+the noise-floor comparison. The assay is far more precise than the model, so the remaining
+error is the model's. The scaffold penalty appears in regression too (R2 0.338 to
 0.270), so it is not an artifact of the classification threshold.

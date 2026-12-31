@@ -1,4 +1,4 @@
-# Phase 1 only. Modelling deps (scikit-learn, Optuna, SHAP) belong to Phase 2.
+# Data pipeline and featurisation. Modelling deps are in requirements-rf-svm.txt.
 # Python 3.13.
 
 pandas==3.0.5

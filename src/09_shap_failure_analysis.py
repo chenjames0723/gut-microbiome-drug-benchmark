@@ -1,4 +1,4 @@
-"""SHAP attribution and failure-case audit for the fitted Person A Gradient Boosting model.
+"""SHAP attribution and failure-case audit for the fitted Gradient Boosting model.
 
 Run from project root after processed data have been generated:
     python src/09_shap_failure_analysis.py
@@ -69,7 +69,7 @@ def main():
     p.add_argument('--data', type=Path, default=Path('data/processed'))
     p.add_argument('--model', type=Path, default=Path('results/baseline_LR_GB/gradient_boosting_best.joblib'))
     p.add_argument('--split', type=Path, default=Path('results/rf_svm_quick/splits/cid_split.csv'))
-    p.add_argument('--out', type=Path, default=Path('results/shap_failure_person_a'))
+    p.add_argument('--out', type=Path, default=Path('results/shap_failure_gb'))
     p.add_argument('--n-shap', type=int, default=400)
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--threshold', type=float, default=0.5)

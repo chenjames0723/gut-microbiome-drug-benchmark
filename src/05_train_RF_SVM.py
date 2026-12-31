@@ -1,4 +1,4 @@
-"""Person B: Random Forest and RBF SVM, grouped nested CV and held-out test.
+"""Random Forest and RBF SVM, grouped nested CV and held-out test.
 
 Run from the repository root; see docs/PERSON_B.md. Input pickles must be trusted.
 """

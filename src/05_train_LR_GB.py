@@ -1,12 +1,12 @@
-"""Person A: Logistic Regression and Histogram Gradient Boosting.
+"""Logistic Regression and Histogram Gradient Boosting.
 
 Run from the repository root after steps 01-04 of preprocessing:
     python src/05_train_LR_GB.py
 
 This runs grouped 5-fold baseline CV, training-only hyperparameter search,
 then evaluates the two selected models once on the shared held-out CID split.
-Results go to results/person_a_reproduced by default to protect prior work.
-This is not nested CV; see the project proposal for additional validation.
+Results go to results/lr_gb_reproduced by default so committed outputs are kept.
+This is not nested CV; see 05_train_RF_SVM.py and 06_split_regimes.py for that.
 """
 import argparse
 import importlib
@@ -33,7 +33,7 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 
 
 def load_project_data(folder, threshold):
-    # Reuse Person B's common loader to keep feature definitions identical.
+    # Reuse the shared loader so feature definitions stay identical across models.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     b = importlib.import_module('05_train_RF_SVM')
     return b.load_data(folder, threshold)
@@ -104,7 +104,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=Path('data/processed'))
     parser.add_argument('--split', type=Path, default=Path('results/cid_split.csv'))
-    parser.add_argument('--out', type=Path, default=Path('results/person_a_reproduced'))
+    parser.add_argument('--out', type=Path, default=Path('results/lr_gb_reproduced'))
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--threshold', type=float, default=.01)
     args = parser.parse_args()
@@ -154,7 +154,7 @@ def main():
         probs = best_model.predict_proba(Xtest)[:, 1]
         test_rows.append({'Model': title, **evaluate(ytest, probs, (probs >= .5).astype(int))})
 
-    pd.DataFrame(test_rows).to_csv(args.out / 'person_a_test_results.csv', index=False)
+    pd.DataFrame(test_rows).to_csv(args.out / 'lr_gb_test_results.csv', index=False)
     print('\nIndependent test results:')
     print(pd.DataFrame(test_rows).round(4).to_string(index=False))
     print('Test prevalence:', float(ytest.mean()))

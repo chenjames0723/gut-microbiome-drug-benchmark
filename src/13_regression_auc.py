@@ -1,7 +1,7 @@
 """Regression on the continuous growth AUC, and the replicate noise floor.
 
-The proposal offers the measured growth AUC as a regression target beside the binary hit
-calls, and asks that model error be compared against the noise set by replicate variance.
+The measured growth AUC is available as a regression target beside the binary hit calls,
+which lets model error be compared against the noise set by replicate variance.
 This fits the same features and the same split to the continuous value, scores it against a
 mean-predictor baseline, and reports the median replicate spread for the same pairs so the
 two are on one scale. It also ranks the held-out pairs by predicted inhibition and scores
