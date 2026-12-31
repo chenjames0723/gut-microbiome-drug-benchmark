@@ -1,6 +1,6 @@
 """Strain hold-out: can chemistry alone predict inhibition for a bacterium never seen in training?
 
-The third split regime from the proposal. Drug-grouped and scaffold splits hold out compounds;
+The third split regime. Drug-grouped and scaffold splits hold out compounds;
 this holds out STRAINS. Every drug stays in training, but a fifth of the bacterial panel is
 removed entirely, so at test time the strain one-hot is all zeros (handle_unknown='ignore')
 and the prediction rests on the drug's chemistry alone.

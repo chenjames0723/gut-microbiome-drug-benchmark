@@ -1,6 +1,6 @@
 """Whether the descriptor effects are dominated by one drug class.
 
-The proposal asks that feature importances be checked for dominance by a single drug class.
+Feature importances are checked here for dominance by a single drug class.
 This takes the scaffold-held-out model, splits the held-out pairs by the class recorded in
 drugs.pkl, and reports per-class descriptor effects. It then recomputes the global ranking
 with each class dropped in turn, so a ranking that only exists because of one class shows up

@@ -1,85 +1,116 @@
-# Random Forest and SVM
+# Random forest and RBF SVM
 
-This extension adds `src/05_train_RF_SVM.py` and `requirements-rf-svm.txt`. The original Phase 1 files are unchanged.
+`src/05_train_RF_SVM.py` adds a random forest and an RBF SVM under the same grouped
+nested-CV protocol as the logistic regression and gradient boosting baselines.
 
-## Current run status
+## Run status
 
-The full-data run with one candidate per model has completed. Its outputs are committed under `results/rf_svm_quick/`, covering nested CV metrics, held-out test metrics, Gram-stratified metrics, the CID split and the fitted parameters. The planned 20-candidate search has not been run, so these figures reflect a single parameter candidate per model and should not be read as tuned performance.
+The full-data run with one candidate per model has completed. Outputs are committed
+under `results/rf_svm_quick/`, covering nested CV metrics, held-out test metrics,
+Gram-stratified metrics, the CID split and the fitted parameters. The planned
+20-candidate search was not run, so these figures reflect a single parameter candidate
+per model and are not tuned performance. The matched-budget comparison in
+`docs/MATCHED_AND_SPLIT_RESULTS.md` section 2 is the fair one.
 
-The existing Jupyter run keeps the output path supplied when it was started. The model-based paths below apply to future runs. Do not interrupt or rename an active run's output folder to match this documentation. After it finishes, the completed output folder can be renamed for sharing; retain the saved configuration as a record of the original command.
+## Setup
 
-## Setup and execution
-
-Open a terminal in the project root. Python 3.13 is recommended to match the original project.
+Python 3.13, to match the rest of the project.
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install -r requirements-rf-svm.txt
 ```
 
-On Windows, activate the environment with `.venv\Scripts\activate`. The original dependency pins come from the Phase 1 project. If a pinned version is unavailable, confirm the environment with the team.
+Steps 00-04 of the data pipeline must have been run first. The required inputs are:
 
-This updated archive includes the processed dataset supplied by the team in `data/processed/`. Steps 00–04 do not need to be repeated for model training. The required inputs are:
-
-- `drugs.pkl`: includes `prestwick_ID` and `cid`; row order must match the feature arrays.
-- `pairs.pkl`: includes `prestwick_ID`, `strain_col`, and `pval`; optionally includes `Gram stain`.
-- `fp.npy`, `desc.npy`, and `desc_names.pkl`.
+- `drugs.pkl`, including `prestwick_ID` and `cid`, with row order matching the feature arrays
+- `pairs.pkl`, including `prestwick_ID`, `strain_col` and `pval`, optionally `Gram stain`
+- `fp.npy`, `desc.npy` and `desc_names.pkl`
 
 Load pickle files only from trusted sources.
-
-Run the training pipeline:
 
 ```bash
 python src/05_train_RF_SVM.py --trials 20 --jobs 1
 ```
 
-Nested SVM tuning on approximately 48,000 rows may take substantial time. For an initial pipeline check, use `--trials 1 --out results/rf_svm_quick`. This reduces the number of parameter candidates while retaining five inner and five outer folds. Both models receive the same number of candidates, but their runtime may differ. Increasing `--jobs` increases memory use; each concurrent SVM fit also has its own cache.
+Nested SVM tuning on roughly 48,000 rows takes a long time. For a pipeline check, use
+`--trials 1 --out results/rf_svm_quick`, which keeps five inner and five outer folds but
+cuts the candidates. Both models always receive the same number of candidates, though
+their runtimes differ. Raising `--jobs` raises memory use, since each concurrent SVM fit
+keeps its own cache.
 
-## Evaluation design and fair comparison
+## Evaluation design
 
-1. Group by **PubChem CID** and hold out approximately 20% of CIDs as an independent test set. All Prestwick entries and strain interactions sharing a CID remain in the same partition.
-2. Define positive labels as `pval < 0.01` by default, following the Phase 1 handoff. P-values, hit counts, drug classes, and drug IDs are excluded from prediction features.
-3. Use five outer folds for evaluation, with a five-fold randomized parameter search inside each outer training partition. Both levels group by CID. Outer-fold scores evaluate the tuning procedure; the best tuning score is not treated as an unbiased performance estimate.
-4. Fit missing-value imputation, descriptor scaling, and strain one-hot encoding inside the Pipeline using only the corresponding training fold. Molecular fingerprint bits are not standardized with the descriptors.
-5. Random Forest and RBF SVM use the same partitions and number of parameter candidates. Select parameters using average precision (AP). The output column `auprc_ap` means average precision, which differs from trapezoidal PR-AUC; use the same definition across the team.
-6. Tune and fit on the complete training partition before reporting independent test results. Precision, recall, and F1 use fixed thresholds: probability 0.5 for RF and decision margin 0 for SVM. Thresholds are not selected using test results.
-7. SVM outputs ranking scores rather than probabilities. Probability estimation is disabled to avoid introducing internal probability calibration without CID grouping.
+1. Group by **PubChem CID** and hold out roughly 20% of CIDs as an independent test set.
+   All Prestwick entries and strain interactions sharing a CID stay in the same partition.
+2. Positive labels are `pval < 0.01` by default. P-values, hit counts, drug classes and
+   drug IDs are excluded from the features.
+3. Five outer folds, with a five-fold randomised parameter search inside each outer
+   training partition. Both levels group by CID. Outer-fold scores evaluate the tuning
+   procedure; the best tuning score is not an unbiased performance estimate.
+4. Imputation, descriptor scaling and strain one-hot encoding are fit inside the Pipeline
+   on the training fold only. Fingerprint bits are not standardised with the descriptors.
+5. RF and SVM use the same partitions and the same number of candidates, selected on
+   average precision. The `auprc_ap` column is average precision, which differs from
+   trapezoidal PR-AUC; the same definition is used throughout the project.
+6. Tuning and fitting happen on the complete training partition before test results are
+   reported. Precision, recall and F1 use fixed thresholds, probability 0.5 for RF and
+   decision margin 0 for SVM. Thresholds are not selected on test results.
+7. The SVM outputs ranking scores rather than probabilities. Probability estimation is
+   disabled rather than calibrated, since calibration without CID grouping would leak.
 
-The first run creates `results/cid_split.csv`; subsequent runs reuse it. **Share this file and `cv_folds.csv` with the logistic regression and gradient boosting model owners.** Also align the label threshold, inner five-fold procedure, AP definition, number of parameter candidates, and random seed. The script requires the split file to contain exactly the dataset's CID set. Do not repeatedly change the seed to improve test performance.
-
-To use an existing team split, supply a CSV containing `cid,partition`, with partition values `train` and `test`, via `--split path/to/cid_split.csv`. CID strings must match their representation in `drugs.pkl`.
+The first run creates `results/cid_split.csv` and later runs reuse it. The script
+requires the split file to contain exactly the dataset's CID set. To supply an existing
+split, pass a CSV with columns `cid,partition` and values `train`/`test` via `--split`.
+CID strings must match their representation in `drugs.pkl`. The seed is fixed; changing
+it repeatedly to improve test performance would invalidate the held-out estimate.
 
 ## Outputs
 
-Results are written to `results/rf_svm/` by default. Existing nonempty output directories are not overwritten.
+Written to `results/rf_svm/` by default. Existing non-empty output directories are not
+overwritten.
 
 | File | Purpose |
 |---|---|
-| `nested_cv_metrics.csv` | AP, AUROC, precision, recall, and F1 for each model's five outer folds; report individual folds and their mean/standard deviation |
-| `test_metrics.csv` | Independent test results, always-negative baseline, and Gram-group results when available |
-| `test_predictions.csv` | Drug and strain identifiers, true labels, model scores, and predicted labels |
-| `test_curves.png` | Independent test ROC and PR curves, including a prevalence reference on the PR plot |
+| `nested_cv_metrics.csv` | AP, AUROC, precision, recall and F1 per outer fold |
+| `test_metrics.csv` | Independent test results, always-negative baseline, Gram-group results |
+| `test_predictions.csv` | Drug and strain identifiers, true labels, scores, predicted labels |
+| `test_curves.png` | Test ROC and PR curves, with a prevalence reference on the PR plot |
 | `*_search.csv`, `*_params.json` | Search records and final parameters |
 | `*.joblib` | Final models including preprocessing; load only trusted files |
-| `cid_split.csv`, `cv_folds.csv` | Shareable CID assignments |
-| `run_config.json` | Configuration, software version, input hashes, and group counts |
+| `cid_split.csv`, `cv_folds.csv` | CID assignments |
+| `run_config.json` | Configuration, software versions, input hashes, group counts |
 
-For constant scores, the always-negative baseline has AP equal to prevalence and AUROC equal to 0.5 when the test set contains both classes. This baseline is not a fitted model.
+The always-negative baseline has AP equal to prevalence and AUROC 0.5 when the test set
+contains both classes. It is a reference point, not a fitted model.
 
-Example label-threshold sensitivity runs:
+Label-threshold sensitivity, reusing the same CID test partition:
 
 ```bash
 python src/05_train_RF_SVM.py --label-threshold 0.05 --out results/rf_svm_fdr005
-python src/05_train_RF_SVM.py --label-threshold 0.1 --out results/rf_svm_fdr010
+python src/05_train_RF_SVM.py --label-threshold 0.1  --out results/rf_svm_fdr010
 ```
 
-These commands reuse the same CID test partition. Specify the sensitivity analysis in advance and report all planned results rather than repeatedly adjusting the final model based on test performance.
+## Validation record
 
-## Scope and validation status
+Synthetic grouping and feature-alignment tests pass. A real-data integration check on a
+random 60-CID subset (seed 42, 2,438 pairs) ran five outer folds, five inner folds and
+one candidate per model for both RF and SVM, completing final searches, test and
+Gram-group metrics, serialisation, search records, split files, config hashes and plots.
+That subset run checks that the workflow executes; it does not establish model quality,
+and its fitted models are not committed.
 
-This extension implements the Random Forest and SVM binary classification training module. Scaffold splits, strain hold-out, continuous growth-AUC regression, SHAP, and explanation stability analysis from the proposal are not included. A model using strain one-hot features does not establish generalization to unseen strains. CID grouping separates identical CIDs but does not guarantee separation of chemically similar compounds.
+The explicit `probability=False` argument to `SVC` was removed because scikit-learn 1.9
+deprecates the parameter. Probability estimation remains disabled by default.
 
-Validation completed on the supplied data: all 1,197 drug entries and 47,825 pairs were read successfully; both grouping/alignment tests passed. The complete nested-CV, fitting, scoring, serialization, CSV export, and plotting workflow completed on a fixed random subset of 60 CIDs (2,438 pairs), with one parameter candidate per model. A full-data run was stopped during its first outer fold because of runtime. Full-data training and the planned 20-candidate search have NOT been completed. Subset performance must not be reported as final project performance. See `RF_SVM_VALIDATION.md` for details.
+## Scope
 
-Official API references: [StratifiedGroupKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) and [SVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html).
+This module covers RF and SVM binary classification only. Scaffold splits, strain
+hold-out, growth-AUC regression and SHAP analysis are implemented elsewhere in `src/`.
+A model using strain one-hot features does not establish generalisation to unseen
+strains; `src/11_strain_holdout.py` tests that directly. CID grouping separates identical
+structures but not chemically similar ones, which is what the scaffold split addresses.
+
+References: [StratifiedGroupKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html),
+[SVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html).
