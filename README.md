@@ -10,6 +10,10 @@ random forest, gradient boosting and an RBF SVM.
 
 ## Headline result
 
+![Average precision across four hold-out regimes. Holding out bacteria alone barely hurts;
+holding out drugs or chemical scaffolds costs most of the
+performance.](docs/figures/holdout_regimes.png)
+
 The same models, features and tuning budget, scored under four hold-out regimes.
 AUPRC at fixed defaults, FDR < 0.01.
 
